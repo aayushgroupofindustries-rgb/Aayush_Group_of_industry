@@ -2,9 +2,30 @@
 // AYUSH GROUP OF INDUSTRIES
 // Website JavaScript
 
-document.addEventListener("DOMContentLoaded", function () {
+// Language Switcher
+function setLanguage(lang) {
+  document.documentElement.lang = lang;
 
-  // Smooth navigation
+  document.querySelectorAll("[data-en]").forEach(function(element) {
+    element.textContent =
+      lang === "mr"
+        ? element.getAttribute("data-mr")
+        : element.getAttribute("data-en");
+  });
+
+  localStorage.setItem("ayush-language", lang);
+}
+
+// Website Initialization
+document.addEventListener("DOMContentLoaded", function() {
+
+  // Load Saved Language
+  const savedLanguage =
+    localStorage.getItem("ayush-language") || "en";
+
+  setLanguage(savedLanguage);
+
+  // Smooth Navigation
   document.querySelectorAll('a[href^="#"]').forEach(function(link) {
     link.addEventListener("click", function(event) {
       const target = document.querySelector(
@@ -20,11 +41,11 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  // Footer current year
-  const footer = document.querySelector("footer");
+  // Automatic Copyright Year
+  const year = document.querySelector("footer");
 
-  if (footer) {
-    footer.innerHTML = footer.innerHTML.replace(
+  if (year) {
+    year.innerHTML = year.innerHTML.replace(
       "2026",
       new Date().getFullYear()
     );
