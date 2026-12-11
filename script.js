@@ -32,6 +32,18 @@ document.addEventListener("DOMContentLoaded", function () {
   try { savedLanguage = localStorage.getItem("ayush-language") || "en"; } catch (error) {}
   window.setLanguage(savedLanguage);
 
+  const enquiryForm = document.getElementById("enquiryForm");
+  if (enquiryForm) {
+    enquiryForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!enquiryForm.reportValidity()) return;
+      const data = new FormData(enquiryForm);
+      const subject = encodeURIComponent(String(data.get("subject") || "Business Enquiry"));
+      const body = encodeURIComponent("Name: " + data.get("name") + "\\nEmail: " + data.get("email") + "\\n\\nMessage:\\n" + data.get("message"));
+      window.location.href = "mailto:aayushgroupofindustries@gmail.com?subject=" + subject + "&body=" + body;
+    });
+  }
+
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
 
