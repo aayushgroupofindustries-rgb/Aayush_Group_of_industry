@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aayushgroupofindustries-rgb.github.io/Aayush_Group_of_industry/sitemap.xml
