@@ -1,54 +1,89 @@
 
-// AYUSH GROUP OF INDUSTRIES
-// Website JavaScript
+/* AYUSH GROUP OF INDUSTRIES */
 
-// Language Switcher
-function setLanguage(lang) {
-  document.documentElement.lang = lang;
+document.addEventListener("DOMContentLoaded", function () {
 
-  document.querySelectorAll("[data-en]").forEach(function(element) {
-    element.textContent =
-      lang === "mr"
-        ? element.getAttribute("data-mr")
-        : element.getAttribute("data-en");
-  });
+  // Mobile navigation
+  const nav = document.getElementById("nav");
+  const menuButton = document.querySelector(".menu-toggle");
 
-  localStorage.setItem("ayush-language", lang);
-}
+  window.toggleMenu = function () {
+    if (nav) nav.classList.toggle("show");
+  };
 
-// Website Initialization
-document.addEventListener("DOMContentLoaded", function() {
-
-  // Load Saved Language
-  const savedLanguage =
-    localStorage.getItem("ayush-language") || "en";
-
-  setLanguage(savedLanguage);
-
-  // Smooth Navigation
-  document.querySelectorAll('a[href^="#"]').forEach(function(link) {
-    link.addEventListener("click", function(event) {
-      const target = document.querySelector(
-        this.getAttribute("href")
-      );
-
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({
-          behavior: "smooth"
-        });
-      }
+  // Close menu after navigation
+  document.querySelectorAll(".nav a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      if (nav) nav.classList.remove("show");
     });
   });
 
-  // Automatic Copyright Year
-  const year = document.querySelector("footer");
+  // Language switcher
+  window.setLanguage = function (language) {
+
+    document.documentElement.lang =
+      language === "mr" ? "mr" : "en";
+
+    document.querySelectorAll("[data-en][data-mr]")
+      .forEach(function (element) {
+
+        element.textContent =
+          language === "mr"
+            ? element.getAttribute("data-mr")
+            : element.getAttribute("data-en");
+
+      });
+
+    document.querySelectorAll(".language-switch button")
+      .forEach(function (button) {
+        button.classList.remove("active");
+      });
+
+    const selectedButton =
+      document.getElementById(
+        language === "mr" ? "mrBtn" : "enBtn"
+      );
+
+    if (selectedButton) {
+      selectedButton.classList.add("active");
+    }
+
+    try {
+      localStorage.setItem("ayush-language", language);
+    } catch (error) {
+      console.log("Language preference unavailable.");
+    }
+  };
+
+  // Restore selected language
+  let savedLanguage = "en";
+
+  try {
+    savedLanguage =
+      localStorage.getItem("ayush-language") || "en";
+  } catch (error) {
+    savedLanguage = "en";
+  }
+
+  window.setLanguage(savedLanguage);
+
+  // Current year
+  const year = document.getElementById("year");
 
   if (year) {
-    year.innerHTML = year.innerHTML.replace(
-      "2026",
-      new Date().getFullYear()
-    );
+    year.textContent = new Date().getFullYear();
+  }
+
+  // Back to top button
+  const backToTop = document.getElementById("backToTop");
+
+  if (backToTop) {
+    window.addEventListener("scroll", function () {
+      backToTop.style.display =
+        window.scrollY > 300 ? "block" : "none";
+    });
+
+    backToTop.style.display = "none";
   }
 
 });
