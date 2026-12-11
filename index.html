@@ -1,245 +1,132 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
-<meta name="description" content="AYUSH GROUP OF INDUSTRIES - Building opportunities through innovation, quality and excellence.">
-<title>AYUSH GROUP OF INDUSTRIES | Official Website</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="AYUSH GROUP OF INDUSTRIES — Together for a Better Tomorrow. Discover our vision, values and leadership.">
+  <title>AYUSH GROUP OF INDUSTRIES | Official Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-<a href="#home" class="logo">
-  <img src="aayush-logo.jpg"
-       alt="AYUSH GROUP OF INDUSTRIES Official Logo">
-</a>
-<div class="brand-tagline">
-  Together for a Better Tomorrow
-</div>
-
-
-
-  <nav class="nav" id="nav">
+<header class="site-header">
+  <a href="#home" class="brand" aria-label="AYUSH GROUP OF INDUSTRIES home">
+    <img src="aayush-logo.jpg" alt="AYUSH GROUP OF INDUSTRIES logo">
+    <span class="brand-copy"><strong>AYUSH GROUP</strong><small>OF INDUSTRIES</small><em data-en="Together for a Better Tomorrow" data-mr="एकत्रितपणे उज्ज्वल उद्यासाठी">Together for a Better Tomorrow</em></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main navigation">
     <a href="#home" data-en="Home" data-mr="मुख्यपृष्ठ">Home</a>
     <a href="#about" data-en="About Us" data-mr="आमच्याबद्दल">About Us</a>
     <a href="#business" data-en="Our Focus" data-mr="आमची कार्यक्षेत्रे">Our Focus</a>
     <a href="#leadership" data-en="Leadership" data-mr="नेतृत्व">Leadership</a>
     <a href="#contact" data-en="Contact" data-mr="संपर्क">Contact</a>
   </nav>
-
   <div class="header-actions">
-    <div class="language-switch">
-      <button onclick="setLanguage('en')" id="enBtn">EN</button>
-      <button onclick="setLanguage('mr')" id="mrBtn">मराठी</button>
+    <div class="language-switch" aria-label="Choose language">
+      <button type="button" id="enBtn" onclick="setLanguage('en')">EN</button>
+      <button type="button" id="mrBtn" onclick="setLanguage('mr')">मराठी</button>
     </div>
-    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+    <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Open navigation" aria-expanded="false">☰</button>
   </div>
 </header>
 
 <main>
-
-<section class="hero" id="home">
-  <div class="hero-content">
-    <span class="eyebrow" data-en="WELCOME TO OUR CORPORATE WORLD" data-mr="आमच्या व्यावसायिक विश्वात आपले स्वागत">WELCOME TO OUR CORPORATE WORLD</span>
-
-    <h1>AYUSH GROUP<br><span>OF INDUSTRIES</span></h1>
-
-    <p class="hero-description"
-       data-en="Building Opportunities. Inspiring Growth. Creating a Better Future."
-       data-mr="नवीन संधी निर्माण करणे. विकासाला प्रेरणा देणे. उज्ज्वल भविष्य घडवणे.">
-       Building Opportunities. Inspiring Growth. Creating a Better Future.
-    </p>
-
-    <div class="hero-buttons">
-      <a href="#about" class="btn btn-gold" data-en="DISCOVER MORE" data-mr="अधिक जाणून घ्या">DISCOVER MORE</a>
-      <a href="#contact" class="btn btn-outline" data-en="CONTACT US" data-mr="संपर्क साधा">CONTACT US</a>
+  <section class="hero" id="home">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <span class="eyebrow" data-en="WELCOME TO OUR CORPORATE WORLD" data-mr="आमच्या व्यावसायिक विश्वात आपले स्वागत">WELCOME TO OUR CORPORATE WORLD</span>
+      <h1>AYUSH GROUP<br><span>OF INDUSTRIES</span></h1>
+      <p class="hero-tagline" data-en="Together for a Better Tomorrow" data-mr="एकत्रितपणे उज्ज्वल उद्यासाठी">Together for a Better Tomorrow</p>
+      <p class="hero-description" data-en="Building opportunities. Inspiring growth. Creating a better future." data-mr="नवीन संधी निर्माण करणे. विकासाला प्रेरणा देणे. उज्ज्वल भविष्य घडवणे.">Building opportunities. Inspiring growth. Creating a better future.</p>
+      <div class="hero-buttons">
+        <a href="#about" class="btn btn-gold" data-en="DISCOVER MORE" data-mr="अधिक जाणून घ्या">DISCOVER MORE</a>
+        <a href="#contact" class="btn btn-outline" data-en="CONTACT US" data-mr="संपर्क साधा">CONTACT US</a>
+      </div>
     </div>
-  </div>
-  <div class="hero-bottom">EXCELLENCE • INNOVATION • GROWTH</div>
-</section>
+    <div class="hero-bottom">EXCELLENCE <span>•</span> INNOVATION <span>•</span> GROWTH</div>
+  </section>
 
-<section class="section" id="about">
-  <div class="section-heading">
-    <span class="eyebrow" data-en="WHO WE ARE" data-mr="आमची ओळख">WHO WE ARE</span>
-    <h2 data-en="About Our Company" data-mr="आमच्या कंपनीबद्दल">About Our Company</h2>
-    <div class="gold-line"></div>
-  </div>
-
-  <div class="about-content">
-    <div>
-      <h3 data-en="Building a Vision. Creating Opportunities." data-mr="दृष्टीकोनातून संधींची निर्मिती">
-        Building a Vision. Creating Opportunities.
-      </h3>
-      <p data-en="AYUSH GROUP OF INDUSTRIES is a growing business group focused on innovation, quality, professional excellence and diversified business opportunities."
-         data-mr="आयुष ग्रुप ऑफ इंडस्ट्रीज हा नावीन्य, गुणवत्ता, व्यावसायिक उत्कृष्टता आणि विविध व्यावसायिक संधींवर लक्ष केंद्रित करणारा विकसित होत असलेला उद्योग समूह आहे.">
-        AYUSH GROUP OF INDUSTRIES is a growing business group focused on innovation, quality, professional excellence and diversified business opportunities.
-      </p>
-      <p data-en="Our commitment is to build meaningful partnerships, encourage new ideas and create long-term value through responsible business practices."
-         data-mr="अर्थपूर्ण भागीदारी निर्माण करणे, नवीन कल्पनांना प्रोत्साहन देणे आणि जबाबदार व्यावसायिक कार्यपद्धतीतून दीर्घकालीन मूल्य निर्माण करणे हे आमचे ध्येय आहे.">
-        Our commitment is to build meaningful partnerships, encourage new ideas and create long-term value through responsible business practices.
-      </p>
+  <section class="section" id="about">
+    <div class="section-heading">
+      <span class="eyebrow" data-en="WHO WE ARE" data-mr="आमची ओळख">WHO WE ARE</span>
+      <h2 data-en="About Our Company" data-mr="आमच्या कंपनीबद्दल">About Our Company</h2>
+      <div class="gold-line"></div>
     </div>
-
-    <div class="about-highlight">
-      <span class="highlight-symbol">A</span>
-      <h3>AYUSH GROUP</h3>
-      <p data-en="Driven by Vision. Defined by Values." data-mr="दृष्टीकोनातून प्रेरित. मूल्यांमधून ओळख.">
-        Driven by Vision. Defined by Values.
-      </p>
+    <div class="about-content">
+      <div class="about-copy">
+        <h3 data-en="Building a Vision. Creating Opportunities." data-mr="दृष्टीकोनातून संधींची निर्मिती">Building a Vision. Creating Opportunities.</h3>
+        <p data-en="AYUSH GROUP OF INDUSTRIES is a growing business group focused on innovation, quality, professional excellence and diversified business opportunities." data-mr="आयुष ग्रुप ऑफ इंडस्ट्रीज हा नावीन्य, गुणवत्ता, व्यावसायिक उत्कृष्टता आणि विविध व्यावसायिक संधींवर लक्ष केंद्रित करणारा विकसित होत असलेला उद्योग समूह आहे.">AYUSH GROUP OF INDUSTRIES is a growing business group focused on innovation, quality, professional excellence and diversified business opportunities.</p>
+        <p data-en="Our commitment is to build meaningful partnerships, encourage new ideas and create long-term value through responsible business practices." data-mr="अर्थपूर्ण भागीदारी निर्माण करणे, नवीन कल्पनांना प्रोत्साहन देणे आणि जबाबदार व्यावसायिक कार्यपद्धतीतून दीर्घकालीन मूल्य निर्माण करणे हे आमचे ध्येय आहे.">Our commitment is to build meaningful partnerships, encourage new ideas and create long-term value through responsible business practices.</p>
+      </div>
+      <div class="about-highlight">
+        <span class="highlight-symbol">A</span>
+        <h3>AYUSH GROUP</h3>
+        <p data-en="Driven by Vision. Defined by Values." data-mr="दृष्टीकोनातून प्रेरित. मूल्यांमधून ओळख.">Driven by Vision. Defined by Values.</p>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section dark-section" id="business">
-  <div class="section-heading">
-    <span class="eyebrow" data-en="WHAT WE FOCUS ON" data-mr="आमची कार्यक्षेत्रे">WHAT WE FOCUS ON</span>
-    <h2 data-en="Our Focus Areas" data-mr="आमची प्रमुख कार्यक्षेत्रे">Our Focus Areas</h2>
-    <div class="gold-line"></div>
-    <p data-en="Our approach is built around the following areas of focus."
-       data-mr="आमचा व्यावसायिक दृष्टिकोन खालील कार्यक्षेत्रांवर आधारित आहे.">
-       Our approach is built around the following areas of focus.
-    </p>
-  </div>
+  <section class="section dark-section" id="business">
+    <div class="section-heading">
+      <span class="eyebrow" data-en="WHAT WE FOCUS ON" data-mr="आमची कार्यक्षेत्रे">WHAT WE FOCUS ON</span>
+      <h2 data-en="Our Focus Areas" data-mr="आमची प्रमुख कार्यक्षेत्रे">Our Focus Areas</h2>
+      <div class="gold-line"></div>
+      <p data-en="Our approach is built around the following areas of focus." data-mr="आमचा व्यावसायिक दृष्टिकोन खालील कार्यक्षेत्रांवर आधारित आहे.">Our approach is built around the following areas of focus.</p>
+    </div>
+    <div class="cards">
+      <article class="card"><div class="card-icon">01</div><h3 data-en="Business Development" data-mr="व्यवसाय विकास">Business Development</h3><p data-en="Exploring opportunities, building partnerships and supporting sustainable business growth." data-mr="नवीन संधी शोधणे, भागीदारी निर्माण करणे आणि शाश्वत व्यावसायिक विकासाला प्रोत्साहन देणे.">Exploring opportunities, building partnerships and supporting sustainable business growth.</p></article>
+      <article class="card"><div class="card-icon">02</div><h3 data-en="Operations & Quality" data-mr="कार्यप्रणाली आणि गुणवत्ता">Operations & Quality</h3><p data-en="Promoting professional processes, consistency and a commitment to quality." data-mr="व्यावसायिक कार्यपद्धती, सातत्य आणि गुणवत्तेप्रती बांधिलकी जपणे.">Promoting professional processes, consistency and a commitment to quality.</p></article>
+      <article class="card"><div class="card-icon">03</div><h3 data-en="Innovation & Growth" data-mr="नावीन्य आणि विकास">Innovation & Growth</h3><p data-en="Encouraging new ideas, creative thinking and future-focused opportunities." data-mr="नवीन कल्पना, सर्जनशील विचार आणि भविष्याभिमुख संधींना प्रोत्साहन देणे.">Encouraging new ideas, creative thinking and future-focused opportunities.</p></article>
+    </div>
+  </section>
 
-  <div class="cards">
-    <article class="card">
-      <div class="card-icon">01</div>
-      <h3 data-en="Business Development" data-mr="व्यवसाय विकास">Business Development</h3>
-      <p data-en="Exploring opportunities, building partnerships and supporting sustainable business growth."
-         data-mr="नवीन संधी शोधणे, भागीदारी निर्माण करणे आणि शाश्वत व्यावसायिक विकासाला प्रोत्साहन देणे.">
-         Exploring opportunities, building partnerships and supporting sustainable business growth.
-      </p>
-    </article>
+  <section class="section" id="leadership">
+    <div class="section-heading">
+      <span class="eyebrow" data-en="THE PEOPLE BEHIND OUR VISION" data-mr="आमच्या ध्येयामागील नेतृत्व">THE PEOPLE BEHIND OUR VISION</span>
+      <h2 data-en="Our Leadership Team" data-mr="आमची नेतृत्व टीम">Our Leadership Team</h2>
+      <div class="gold-line"></div>
+      <p data-en="Leadership built on responsibility, collaboration and vision." data-mr="जबाबदारी, सहकार्य आणि दूरदृष्टी यांवर आधारित नेतृत्व.">Leadership built on responsibility, collaboration and vision.</p>
+    </div>
+    <div class="cards leadership-cards">
+      <article class="card leader-card"><div class="profile-initial">RM</div><span class="role-label" data-en="CHIEF EXECUTIVE OFFICER" data-mr="मुख्य कार्यकारी अधिकारी">CHIEF EXECUTIVE OFFICER</span><h3>Rushikesh Masurkar</h3><p data-en="Chief Executive Officer (CEO)" data-mr="मुख्य कार्यकारी अधिकारी (CEO)">Chief Executive Officer (CEO)</p></article>
+      <article class="card leader-card"><div class="profile-initial">DA</div><span class="role-label" data-en="MANAGING DIRECTOR" data-mr="व्यवस्थापकीय संचालक">MANAGING DIRECTOR</span><h3>Divyansh Acharya</h3><p data-en="Managing Director" data-mr="व्यवस्थापकीय संचालक">Managing Director</p></article>
+      <article class="card leader-card"><div class="profile-initial">JU</div><span class="role-label" data-en="HEAD OF DEPARTMENT" data-mr="विभाग प्रमुख">HEAD OF DEPARTMENT</span><h3>Jyotsna Uike</h3><p data-en="Head of Department (HOD)" data-mr="विभाग प्रमुख (HOD)">Head of Department (HOD)</p></article>
+    </div>
+  </section>
 
-    <article class="card">
-      <div class="card-icon">02</div>
-      <h3 data-en="Operations & Quality" data-mr="कार्यप्रणाली आणि गुणवत्ता">Operations & Quality</h3>
-      <p data-en="Promoting professional processes, consistency and a commitment to quality."
-         data-mr="व्यावसायिक कार्यपद्धती, सातत्य आणि गुणवत्तेप्रती बांधिलकी जपणे.">
-         Promoting professional processes, consistency and a commitment to quality.
-      </p>
-    </article>
+  <section class="values-section">
+    <div class="section-heading">
+      <span class="eyebrow" data-en="OUR PRINCIPLES" data-mr="आमची तत्त्वे">OUR PRINCIPLES</span>
+      <h2 data-en="Vision, Mission & Values" data-mr="दृष्टी, ध्येय आणि मूल्ये">Vision, Mission & Values</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="cards">
+      <article class="value-card"><h3 data-en="Our Vision" data-mr="आमची दृष्टी">Our Vision</h3><p data-en="To build a respected and growth-oriented business group." data-mr="एक विश्वासार्ह आणि विकासाभिमुख उद्योग समूह निर्माण करणे.">To build a respected and growth-oriented business group.</p></article>
+      <article class="value-card"><h3 data-en="Our Mission" data-mr="आमचे ध्येय">Our Mission</h3><p data-en="To pursue opportunities through quality, innovation and responsible practices." data-mr="गुणवत्ता, नावीन्य आणि जबाबदार कार्यपद्धतीतून संधींचा शोध घेणे.">To pursue opportunities through quality, innovation and responsible practices.</p></article>
+      <article class="value-card"><h3 data-en="Our Values" data-mr="आमची मूल्ये">Our Values</h3><p data-en="Integrity, transparency, teamwork and continuous improvement." data-mr="प्रामाणिकपणा, पारदर्शकता, सांघिक कार्य आणि सातत्यपूर्ण सुधारणा.">Integrity, transparency, teamwork and continuous improvement.</p></article>
+    </div>
+  </section>
 
-    <article class="card">
-      <div class="card-icon">03</div>
-      <h3 data-en="Innovation & Growth" data-mr="नावीन्य आणि विकास">Innovation & Growth</h3>
-      <p data-en="Encouraging new ideas, creative thinking and future-focused opportunities."
-         data-mr="नवीन कल्पना, सर्जनशील विचार आणि भविष्याभिमुख संधींना प्रोत्साहन देणे.">
-         Encouraging new ideas, creative thinking and future-focused opportunities.
-      </p>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="leadership">
-  <div class="section-heading">
-    <span class="eyebrow" data-en="THE PEOPLE BEHIND OUR VISION" data-mr="आमच्या ध्येयामागील नेतृत्व">THE PEOPLE BEHIND OUR VISION</span>
-    <h2 data-en="Our Leadership Team" data-mr="आमची नेतृत्व टीम">Our Leadership Team</h2>
-    <div class="gold-line"></div>
-    <p data-en="Leadership built on responsibility, collaboration and vision."
-       data-mr="जबाबदारी, सहकार्य आणि दूरदृष्टी यांवर आधारित नेतृत्व.">
-       Leadership built on responsibility, collaboration and vision.
-    </p>
-  </div>
-
-  <div class="cards leadership-cards">
-    <article class="card leader-card">
-      <div class="profile-initial">RM</div>
-      <span class="role-label" data-en="CHIEF EXECUTIVE OFFICER" data-mr="मुख्य कार्यकारी अधिकारी">CHIEF EXECUTIVE OFFICER</span>
-      <h3>Rushikesh Masurkar</h3>
-      <p data-en="Chief Executive Officer (CEO)" data-mr="मुख्य कार्यकारी अधिकारी (CEO)">Chief Executive Officer (CEO)</p>
-    </article>
-
-    <article class="card leader-card">
-      <div class="profile-initial">DA</div>
-      <span class="role-label" data-en="MANAGING DIRECTOR" data-mr="व्यवस्थापकीय संचालक">MANAGING DIRECTOR</span>
-      <h3>Divyansh Acharya</h3>
-      <p data-en="Managing Director" data-mr="व्यवस्थापकीय संचालक">Managing Director</p>
-    </article>
-
-    <article class="card leader-card">
-      <div class="profile-initial">JU</div>
-      <span class="role-label" data-en="HEAD OF DEPARTMENT" data-mr="विभाग प्रमुख">HEAD OF DEPARTMENT</span>
-      <h3>Jyotsna Uike</h3>
-      <p data-en="Head of Department (HOD)" data-mr="विभाग प्रमुख (HOD)">Head of Department (HOD)</p>
-    </article>
-  </div>
-</section>
-
-<section class="values-section">
-  <div class="section-heading">
-    <span class="eyebrow" data-en="OUR PRINCIPLES" data-mr="आमची तत्त्वे">OUR PRINCIPLES</span>
-    <h2 data-en="Vision, Mission & Values" data-mr="दृष्टी, ध्येय आणि मूल्ये">Vision, Mission & Values</h2>
-    <div class="gold-line"></div>
-  </div>
-
-  <div class="cards">
-    <article class="value-card">
-      <h3 data-en="Our Vision" data-mr="आमची दृष्टी">Our Vision</h3>
-      <p data-en="To build a respected and growth-oriented business group."
-         data-mr="एक विश्वासार्ह आणि विकासाभिमुख उद्योग समूह निर्माण करणे.">
-         To build a respected and growth-oriented business group.
-      </p>
-    </article>
-
-    <article class="value-card">
-      <h3 data-en="Our Mission" data-mr="आमचे ध्येय">Our Mission</h3>
-      <p data-en="To pursue opportunities through quality, innovation and responsible practices."
-         data-mr="गुणवत्ता, नावीन्य आणि जबाबदार कार्यपद्धतीतून संधींचा शोध घेणे.">
-         To pursue opportunities through quality, innovation and responsible practices.
-      </p>
-    </article>
-
-    <article class="value-card">
-      <h3 data-en="Our Values" data-mr="आमची मूल्ये">Our Values</h3>
-      <p data-en="Integrity, transparency, teamwork and continuous improvement."
-         data-mr="प्रामाणिकपणा, पारदर्शकता, सांघिक कार्य आणि सातत्यपूर्ण सुधारणा.">
-         Integrity, transparency, teamwork and continuous improvement.
-      </p>
-    </article>
-  </div>
-</section>
-
-<section class="contact-section" id="contact">
-  <span class="eyebrow" data-en="LET'S CONNECT" data-mr="चला संपर्क साधूया">LET'S CONNECT</span>
-  <h2 data-en="Let's Build Something Meaningful Together."
-      data-mr="चला, एकत्रितपणे काहीतरी अर्थपूर्ण घडवूया.">
-      Let's Build Something Meaningful Together.
-  </h2>
-  <p data-en="For business enquiries, partnerships and professional communication, contact us."
-     data-mr="व्यावसायिक चौकशी, भागीदारी आणि इतर संवादासाठी आमच्याशी संपर्क साधा.">
-     For business enquiries, partnerships and professional communication, contact us.
-  </p>
-
-  <a class="btn btn-gold email-button"
-     href="mailto:aayushgroupofindustries@gmail.com">
-     aayushgroupofindustries@gmail.com
-  </a>
-
-  <p class="location-text"
-     data-en="Kudal, Sindhudurg, Maharashtra, India"
-     data-mr="कुडाळ, सिंधुदुर्ग, महाराष्ट्र, भारत">
-     Kudal, Sindhudurg, Maharashtra, India
-  </p>
-</section>
-
+  <section class="contact-section" id="contact">
+    <span class="eyebrow" data-en="LET'S CONNECT" data-mr="चला संपर्क साधूया">LET'S CONNECT</span>
+    <h2 data-en="Let's Build Something Meaningful Together." data-mr="चला, एकत्रितपणे काहीतरी अर्थपूर्ण घडवूया.">Let's Build Something Meaningful Together.</h2>
+    <p data-en="For business enquiries, partnerships and professional communication, contact us." data-mr="व्यावसायिक चौकशी, भागीदारी आणि इतर संवादासाठी आमच्याशी संपर्क साधा.">For business enquiries, partnerships and professional communication, contact us.</p>
+    <a class="btn btn-gold email-button" href="mailto:aayushgroupofindustries@gmail.com">aayushgroupofindustries@gmail.com</a>
+    <p class="location-text" data-en="Kudal, Sindhudurg, Maharashtra, India" data-mr="कुडाळ, सिंधुदुर्ग, महाराष्ट्र, भारत">Kudal, Sindhudurg, Maharashtra, India</p>
+  </section>
 </main>
 
 <footer class="footer">
   <a href="#home" class="footer-logo">AYUSH GROUP OF INDUSTRIES</a>
-  <p data-en="Building Opportunities. Inspiring Growth."
-     data-mr="नवीन संधी. प्रेरणादायी विकास.">
-     Building Opportunities. Inspiring Growth.
-  </p>
+  <p class="footer-tagline" data-en="Together for a Better Tomorrow" data-mr="एकत्रितपणे उज्ज्वल उद्यासाठी">Together for a Better Tomorrow</p>
+  <p data-en="Building Opportunities. Inspiring Growth." data-mr="नवीन संधी. प्रेरणादायी विकास.">Building Opportunities. Inspiring Growth.</p>
   <div class="footer-line"></div>
-  <p>© <span id="year">2026</span> AYUSH GROUP OF INDUSTRIES. All Rights Reserved.</p>
+  <p>© <span id="year"></span> AYUSH GROUP OF INDUSTRIES. <span data-en="All Rights Reserved." data-mr="सर्व हक्क राखीव.">All Rights Reserved.</span></p>
 </footer>
-
-<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">↑</button>
-
+<button id="backToTop" type="button" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
 <script src="script.js"></script>
 </body>
 </html>
