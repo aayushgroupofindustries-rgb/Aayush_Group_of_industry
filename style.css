@@ -638,4 +638,26 @@ button {
     padding: 35px 12px;
   }
 
+/* Official Company Logo */
+
+.logo {
+  display: flex;
+  align-items: center;
 }
+
+.logo img {
+  width: 95px;
+  height: 75px;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+@media(max-width:650px) {
+  .logo img {
+    width: 75px;
+    height: 60px;
+  }
+}<div class="brand-tagline">
+  Together for a Better Tomorrow
+</div>
