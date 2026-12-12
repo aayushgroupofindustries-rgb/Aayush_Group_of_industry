@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded",function(){
+document.addEventListener("DOMContentLoaded",async function(){
  const nav=document.getElementById("primaryLinks"),menu=document.getElementById("menuToggle");
  if(menu&&nav){menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"✕":"☰";});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰";}));}
  window.setLanguage=function(lang){const mr=lang==="mr";document.documentElement.lang=mr?"mr":"en-IN";document.querySelectorAll("[data-en][data-mr]").forEach(el=>{el.textContent=el.getAttribute(mr?"data-mr":"data-en");});document.getElementById("enBtn")?.classList.toggle("active",!mr);document.getElementById("mrBtn")?.classList.toggle("active",mr);try{localStorage.setItem("ayush-language",mr?"mr":"en");}catch(e){}};
