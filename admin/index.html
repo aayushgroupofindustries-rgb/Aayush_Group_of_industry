@@ -58,7 +58,7 @@ async function renderAttendance(){
   $("attendanceRows").onclick=async e=>{if(!e.target.classList.contains("att-save"))return;const tr=e.target.closest("tr"),obj={employee_id:tr.dataset.employee,attendance_date:date,status:tr.querySelector(".att-status").value,check_in:tr.querySelector(".att-in").value||null,check_out:tr.querySelector(".att-out").value||null,notes:tr.querySelector(".att-notes").value.trim()||null};const {error}=await db.from("attendance").upsert(obj,{onConflict:"employee_id,attendance_date"});if(error)note(error.message);else note("Attendance saved for "+date)}
  }
  async function loadReport(){
-  const month=$("reportMonth").value;if(!month)return;const start=month+"-01",end=new Date(Number(month.slice(0,4)),Number(month.slice(5,7)),1).toISOString().slice(0,10);
+  const month=$("reportMonth").value;if(!month)return;const start=month+"-01",[yy,mm]=month.split("-").map(Number),end=mm===12?(yy+1)+"-01-01":yy+"-"+String(mm+1).padStart(2,"0")+"-01";
   const [{data:emps,error:e1},{data:rows,error:e2}]=await Promise.all([db.from("employees").select("id,full_name,employee_code").order("full_name"),db.from("attendance").select("*").gte("attendance_date",start).lt("attendance_date",end)]);
   if(e1||e2){note((e1||e2).message);return}
   const grouped={};for(const r of rows||[]){grouped[r.employee_id]??={Present:0,Absent:0,Leave:0,"Half Day":0};grouped[r.employee_id][r.status]++}
