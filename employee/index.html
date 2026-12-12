@@ -6,7 +6,7 @@
 </style></head><body><div class="wrap">
 <div class="top"><div class="brand"><img src="../aayush-logo.jpg" alt=""> <span>AYUSH GROUP OF INDUSTRIES<br><small class="muted">EMPLOYEE PORTAL</small></span></div><a class="muted" href="../">Company Website</a></div>
 <div id="notice"></div>
-<section id="loginBox" class="panel login"><h2 class="h">Employee Login</h2><p class="muted">Sign in using your Employee ID and password provided by Admin.</p><form id="loginForm"><label>Employee ID</label><input id="employeeCode" autocomplete="username" required><label>Password</label><input id="employeePassword" type="password" autocomplete="current-password" required><button class="btn full" type="submit">Login to Employee Portal</button></form></section>
+<section id="loginBox" class="panel login"><h2 class="h">Employee Login</h2><p class="muted">Sign in using your registered mobile number and password provided by Admin.</p><form id="loginForm"><label>Mobile Number</label><input id="employeeMobile" type="tel" inputmode="numeric" autocomplete="username" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required><label>Password</label><input id="employeePassword" type="password" autocomplete="current-password" required><button class="btn full" type="submit">Login to Employee Portal</button></form></section>
 <section id="app" class="hidden"><div class="top"><div><h1 class="h">My Dashboard</h1><div id="employeeInfo" class="muted"></div></div><button id="logout" class="btn secondary">Logout</button></div>
 <div class="grid"><div class="stat"><b id="todayDate">—</b>Today</div><div class="stat"><b id="todayStatus">Not Marked</b>Attendance Status</div></div>
 <div class="panel"><h2 class="h">Today's Attendance</h2><div class="clock" id="clockState">—</div><p class="muted" id="attendanceHint">Check in when you start work.</p><div class="actions"><button class="btn" id="checkIn">Check In</button><button class="btn secondary" id="checkOut">Check Out</button></div></div>
@@ -22,17 +22,17 @@ function localDate(){const d=new Date();return new Date(d.getTime()-d.getTimezon
 function localTime(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(11,16)}
 async function loadDashboard(){
  const {data:{user}}=await db.auth.getUser();if(!user){$("loginBox").classList.remove("hidden");$("app").classList.add("hidden");return}
- const {data,error}=await db.from("employees").select("id,employee_code,full_name,department,is_active").eq("auth_user_id",user.id).maybeSingle();
+ const {data,error}=await db.from("employees").select("id,full_name,department,is_active").eq("auth_user_id",user.id).maybeSingle();
  if(error||!data||!data.is_active){await db.auth.signOut();note("Employee account is not active. Please contact Admin.");return}
  employee=data;$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");
- $("employeeInfo").textContent=data.full_name+" · "+(data.employee_code||"Employee")+" · "+(data.department||"");
+ $("employeeInfo").textContent=data.full_name+" · "+(data.department||"");
  $("todayDate").textContent=localDate();$("monthPicker").value=localDate().slice(0,7);
  await loadToday();await loadMonth();
 }
-$("loginForm").onsubmit=async e=>{e.preventDefault();note("Signing in…");const code=$("employeeCode").value.trim();const {data:resolved,error:resolveError}=await db.functions.invoke("employee-access",{body:{op:"resolve",employee_code:code}});
+$("loginForm").onsubmit=async e=>{e.preventDefault();note("Signing in…");const mobile=$("employeeMobile").value.replace(/\D/g,"").slice(-10);if(!/^[0-9]{10}$/.test(mobile)){note("Enter a valid 10-digit mobile number.");return}const {data:resolved,error:resolveError}=await db.functions.invoke("employee-access",{body:{op:"resolve",phone:mobile}});
  if(resolveError||resolved?.error){note(resolved?.error||resolveError.message);return}
  const {error}=await db.auth.signInWithPassword({email:resolved.email,password:$("employeePassword").value});
- if(error){note("Login failed. Check your Employee ID and password.");return}
+ if(error){note("Login failed. Check your mobile number and password.");return}
  $("notice").style.display="none";await loadDashboard();
 };
 $("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
