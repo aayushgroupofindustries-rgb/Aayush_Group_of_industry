@@ -7,3 +7,9 @@
 .leader-phone{margin:14px 0 0!important;padding-top:12px;border-top:1px solid #302719}
 .leader-phone a{display:inline-flex;align-items:center;gap:7px;color:var(--gold2);font-size:15px;font-weight:700;letter-spacing:.4px}
 .leader-phone a:hover{color:var(--gold);text-decoration:underline}
+
+/* Dedicated leadership contact directory */
+.contact-people .card{text-align:center;padding:28px 18px}
+.contact-people h3{margin:12px 0 8px}
+.contact-people .leader-call{display:inline-block;color:var(--gold2);font-weight:800;font-size:18px;letter-spacing:.5px;padding:8px 12px;border:1px solid #665125;border-radius:4px}
+.contact-people .leader-call:hover{background:#241d10;color:var(--gold)}
