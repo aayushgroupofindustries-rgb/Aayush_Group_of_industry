@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>AYUSH | Employee Portal</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#090909;--panel:#151515;--gold:#d7ad55;--gold2:#f3d58b;--line:#382f20;--muted:#aaa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f4ed;font:15px Arial,sans-serif;line-height:1.5}button,input{font:inherit}.wrap{max-width:900px;margin:auto;padding:22px}.brand{color:var(--gold);font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:12px}.brand img{width:46px;height:46px;object-fit:contain}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}.login{max-width:430px;margin:8vh auto}.h{color:var(--gold2);margin-top:0}label{display:block;color:#ddd;font-size:13px;margin:12px 0 6px}input{width:100%;background:#0b0b0b;color:white;border:1px solid #49402e;border-radius:7px;padding:12px}.btn{background:var(--gold);color:#17120a;border:0;border-radius:7px;padding:11px 16px;font-weight:800;cursor:pointer}.secondary{background:#292319;color:var(--gold2);border:1px solid var(--line)}.full{width:100%;margin-top:16px}.hidden{display:none!important}.muted{color:var(--muted)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.stat{background:#101010;border:1px solid var(--line);padding:16px;border-radius:9px}.stat b{display:block;font-size:24px;color:var(--gold2)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:480px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--gold2)}.tablewrap{overflow:auto}#notice{display:none;background:#242015;color:var(--gold2);padding:10px;border-radius:7px;margin:14px 0}.clock{font-size:28px;color:var(--gold2);font-weight:bold}
+</style></head><body><div class="wrap">
+<div class="top"><div class="brand"><img src="../aayush-logo.jpg" alt=""> <span>AYUSH GROUP OF INDUSTRIES<br><small class="muted">EMPLOYEE PORTAL</small></span></div><a class="muted" href="../">Company Website</a></div>
+<div id="notice"></div>
+<section id="loginBox" class="panel login"><h2 class="h">Employee Login</h2><p class="muted">Sign in using your Employee ID and password provided by Admin.</p><form id="loginForm"><label>Employee ID</label><input id="employeeCode" autocomplete="username" required><label>Password</label><input id="employeePassword" type="password" autocomplete="current-password" required><button class="btn full" type="submit">Login to Employee Portal</button></form></section>
+<section id="app" class="hidden"><div class="top"><div><h1 class="h">My Dashboard</h1><div id="employeeInfo" class="muted"></div></div><button id="logout" class="btn secondary">Logout</button></div>
+<div class="grid"><div class="stat"><b id="todayDate">—</b>Today</div><div class="stat"><b id="todayStatus">Not Marked</b>Attendance Status</div></div>
+<div class="panel"><h2 class="h">Today's Attendance</h2><div class="clock" id="clockState">—</div><p class="muted" id="attendanceHint">Check in when you start work.</p><div class="actions"><button class="btn" id="checkIn">Check In</button><button class="btn secondary" id="checkOut">Check Out</button></div></div>
+<div class="panel"><h2 class="h">My Monthly Attendance</h2><div class="top"><label style="flex:1">Select Month<input type="month" id="monthPicker"></label><button class="btn secondary" id="loadMonth">View Report</button></div><div id="monthSummary" class="grid"></div><div class="tablewrap" id="monthRows"></div></div>
+</section></div>
+<script>
+const SUPABASE_URL="https://xlaibfyhiwyyjuonuhyb.supabase.co";
+const SUPABASE_KEY="sb_publishable_7YFebqQQGstPBNMAgjhefQ_5vbaA8jQ";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);let employee=null,todayRecord=null;
+function note(s){$("notice").textContent=s;$("notice").style.display="block"}
+function localDate(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function localTime(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(11,16)}
+async function loadDashboard(){
+ const {data:{user}}=await db.auth.getUser();if(!user){$("loginBox").classList.remove("hidden");$("app").classList.add("hidden");return}
+ const {data,error}=await db.from("employees").select("id,employee_code,full_name,department,is_active").eq("auth_user_id",user.id).maybeSingle();
+ if(error||!data||!data.is_active){await db.auth.signOut();note("Employee account is not active. Please contact Admin.");return}
+ employee=data;$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");
+ $("employeeInfo").textContent=data.full_name+" · "+(data.employee_code||"Employee")+" · "+(data.department||"");
+ $("todayDate").textContent=localDate();$("monthPicker").value=localDate().slice(0,7);
+ await loadToday();await loadMonth();
+}
+$("loginForm").onsubmit=async e=>{e.preventDefault();note("Signing in…");const code=$("employeeCode").value.trim();const {data:resolved,error:resolveError}=await db.functions.invoke("employee-access",{body:{op:"resolve",employee_code:code}});
+ if(resolveError||resolved?.error){note(resolved?.error||resolveError.message);return}
+ const {error}=await db.auth.signInWithPassword({email:resolved.email,password:$("employeePassword").value});
+ if(error){note("Login failed. Check your Employee ID and password.");return}
+ $("notice").style.display="none";await loadDashboard();
+};
+$("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
+async function loadToday(){
+ const date=localDate();const {data,error}=await db.from("attendance").select("*").eq("employee_id",employee.id).eq("attendance_date",date).maybeSingle();
+ if(error){note(error.message);return}todayRecord=data;
+ $("todayStatus").textContent=data?.status||"Not Marked";
+ $("clockState").textContent=data?(("In: "+(data.check_in||"—"))+"   |   Out: "+(data.check_out||"—")):"Not checked in";
+ $("attendanceHint").textContent=data?.check_out?"Your attendance for today is complete.":data?.check_in?"You are checked in. Please check out when leaving.":"Tap Check In when you start work.";
+ $("checkIn").disabled=!!data?.check_in;$("checkOut").disabled=!data?.check_in||!!data?.check_out;
+ $("checkIn").style.opacity=$("checkIn").disabled?".45":"1";$("checkOut").style.opacity=$("checkOut").disabled?".45":"1";
+}
+$("checkIn").onclick=async()=>{const {error}=await db.from("attendance").insert({employee_id:employee.id,attendance_date:localDate(),status:"Present",check_in:localTime()});if(error){note(error.message);return}note("Check-in recorded.");await loadToday();};
+$("checkOut").onclick=async()=>{if(!todayRecord)return;const {error}=await db.from("attendance").update({check_out:localTime()}).eq("id",todayRecord.id);if(error){note(error.message);return}note("Check-out recorded.");await loadToday();};
+$("loadMonth").onclick=loadMonth;
+async function loadMonth(){
+ if(!employee)return;const month=$("monthPicker").value;if(!month)return;const [y,m]=month.split("-").map(Number);const start=month+"-01";const end=m===12?(y+1)+"-01-01":y+"-"+String(m+1).padStart(2,"0")+"-01";
+ const {data,error}=await db.from("attendance").select("attendance_date,status,check_in,check_out").eq("employee_id",employee.id).gte("attendance_date",start).lt("attendance_date",end).order("attendance_date",{ascending:false});
+ if(error){note(error.message);return}const counts={Present:0,Absent:0,Leave:0,"Half Day":0};for(const r of data||[])counts[r.status]=(counts[r.status]||0)+1;
+ $("monthSummary").innerHTML=Object.entries(counts).map(([k,v])=>'<div class="stat"><b>'+v+'</b>'+k+'</div>').join("");
+ $("monthRows").innerHTML='<table><thead><tr><th>Date</th><th>Status</th><th>Check In</th><th>Check Out</th></tr></thead><tbody>'+(data||[]).map(r=>'<tr><td>'+r.attendance_date+'</td><td>'+r.status+'</td><td>'+(r.check_in||"—")+'</td><td>'+(r.check_out||"—")+'</td></tr>').join("")+'</tbody></table>'||"No attendance records.";
+}
+loadDashboard();
+</script></body></html>
