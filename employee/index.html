@@ -17,7 +17,7 @@
 <form id="workForm">
 <label>Customer Name</label><input id="customerName" maxlength="120" required placeholder="Customer full name">
 <label>Customer Mobile Number</label><input id="customerMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required placeholder="10-digit mobile number">
-<label>Yojana Name</label><input id="yojanaName" list="yojanaOptions" maxlength="160" required placeholder="Select or enter yojana name"><datalist id="yojanaOptions"></datalist>
+<label>Yojana Name</label><select id="yojanaName" required><option value="">Loading available yojanas…</option></select>
 <label>Upload Form / Documents (PDF, JPG, PNG, WEBP; max 10 MB)</label><input id="workDocument" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp">
 <label>Remarks (Optional)</label><textarea id="workRemarks" maxlength="1000" placeholder="Customer request or work details"></textarea>
 <button class="btn full" type="submit">SAVE CUSTOMER WORK</button></form></div>
@@ -56,8 +56,9 @@ $("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
 function esc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 async function loadYojanaOptions(){
  const {data,error}=await db.from("schemes").select("title").eq("status","Published").order("title");
- if(error){console.warn("Yojana list:",error.message);return}
- $("yojanaOptions").innerHTML=(data||[]).map(x=>'<option value="'+esc(x.title)+'"></option>').join("");
+ if(error){$("yojanaName").innerHTML='<option value="">Yojana list unavailable — contact Admin</option>';console.warn("Yojana list:",error.message);return}
+ if(!data?.length){$("yojanaName").innerHTML='<option value="">No published yojanas available</option>';return}
+ $("yojanaName").innerHTML='<option value="">Select Yojana</option>'+(data||[]).map(x=>'<option value="'+esc(x.title)+'">'+esc(x.title)+'</option>').join("");
 }
 async function loadEmployeeWork(){
  if(!employee)return;
