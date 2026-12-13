@@ -89,7 +89,8 @@ $("workForm").onsubmit=async e=>{
  $("workForm").reset();await loadEmployeeWork();
 };
 $("refreshWork").onclick=loadEmployeeWork;
-\nasync function loadToday(){
+
+async function loadToday(){
  const date=localDate();const {data,error}=await db.from("attendance").select("*").eq("employee_id",employee.id).eq("attendance_date",date).maybeSingle();
  if(error){note(error.message);return}todayRecord=data;
  $("todayStatus").textContent=data?.status||"Not Marked";
