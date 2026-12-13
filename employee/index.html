@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>AYUSH | Employee Portal</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#090909;--panel:#151515;--gold:#d7ad55;--gold2:#f3d58b;--line:#382f20;--muted:#aaa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f4ed;font:15px Arial,sans-serif;line-height:1.5}button,input{font:inherit}.wrap{max-width:900px;margin:auto;padding:22px}.brand{color:var(--gold);font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:12px}.brand img{width:46px;height:46px;object-fit:contain}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}.login{max-width:430px;margin:8vh auto}.h{color:var(--gold2);margin-top:0}label{display:block;color:#ddd;font-size:13px;margin:12px 0 6px}input{width:100%;background:#0b0b0b;color:white;border:1px solid #49402e;border-radius:7px;padding:12px}.btn{background:var(--gold);color:#17120a;border:0;border-radius:7px;padding:11px 16px;font-weight:800;cursor:pointer}.secondary{background:#292319;color:var(--gold2);border:1px solid var(--line)}.full{width:100%;margin-top:16px}.hidden{display:none!important}.muted{color:var(--muted)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.stat{background:#101010;border:1px solid var(--line);padding:16px;border-radius:9px}.stat b{display:block;font-size:24px;color:var(--gold2)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:480px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--gold2)}.tablewrap{overflow:auto}#notice{display:none;background:#242015;color:var(--gold2);padding:10px;border-radius:7px;margin:14px 0}.clock{font-size:28px;color:var(--gold2);font-weight:bold}
+:root{--bg:#090909;--panel:#151515;--gold:#d7ad55;--gold2:#f3d58b;--line:#382f20;--muted:#aaa}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f4ed;font:15px Arial,sans-serif;line-height:1.5}button,input,select,textarea{font:inherit}.wrap{max-width:900px;margin:auto;padding:22px}.brand{color:var(--gold);font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:12px}.brand img{width:46px;height:46px;object-fit:contain}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}.login{max-width:430px;margin:8vh auto}.h{color:var(--gold2);margin-top:0}label{display:block;color:#ddd;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;background:#0b0b0b;color:white;border:1px solid #49402e;border-radius:7px;padding:12px}textarea{min-height:88px;resize:vertical}.btn{background:var(--gold);color:#17120a;border:0;border-radius:7px;padding:11px 16px;font-weight:800;cursor:pointer}.secondary{background:#292319;color:var(--gold2);border:1px solid var(--line)}.full{width:100%;margin-top:16px}.hidden{display:none!important}.muted{color:var(--muted)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.stat{background:#101010;border:1px solid var(--line);padding:16px;border-radius:9px}.stat b{display:block;font-size:24px;color:var(--gold2)}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}table{width:100%;border-collapse:collapse;min-width:480px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}th{color:var(--gold2)}.tablewrap{overflow:auto}#notice{display:none;background:#242015;color:var(--gold2);padding:10px;border-radius:7px;margin:14px 0}.clock{font-size:28px;color:var(--gold2);font-weight:bold}
 </style></head><body><div class="wrap">
 <div class="top"><div class="brand"><img src="../aayush-logo.jpg" alt=""> <span>AYUSH GROUP OF INDUSTRIES<br><small class="muted">EMPLOYEE PORTAL</small></span></div><a class="muted" href="../">Company Website</a></div>
 <div id="notice"></div>
@@ -11,7 +11,18 @@
 <div class="panel"><div class="top"><h2 class="h">Change Password</h2><button id="togglePasswordPanel" class="btn secondary" type="button">Set New Password</button></div><form id="changePasswordForm" class="hidden"><p class="muted">Enter a new password of at least 8 characters and confirm it.</p><label>New Password</label><input id="newEmployeePassword" type="password" minlength="8" autocomplete="new-password" required><label>Confirm New Password</label><input id="confirmEmployeePassword" type="password" minlength="8" autocomplete="new-password" required><button class="btn full" type="submit">Update My Password</button></form></div>
 <div class="grid"><div class="stat"><b id="todayDate">—</b>Today</div><div class="stat"><b id="todayStatus">Not Marked</b>Attendance Status</div></div>
 <div class="panel"><h2 class="h">Today's Attendance</h2><div class="clock" id="clockState">—</div><p class="muted" id="attendanceHint">Check in when you start work.</p><div class="actions"><button class="btn" id="checkIn">Check In</button><button class="btn secondary" id="checkOut">Check Out</button></div></div>
-<div class="panel"><h2 class="h">My Monthly Attendance</h2><div class="top"><label style="flex:1">Select Month<input type="month" id="monthPicker"></label><button class="btn secondary" id="loadMonth">View Report</button></div><div id="monthSummary" class="grid"></div><div class="tablewrap" id="monthRows"></div></div>
+
+<div class="panel" id="workManagement"><div class="top"><h2 class="h">Employee Work Management</h2><span class="muted">Customer / Yojana Records</span></div>
+<p class="muted">Customer details नोंदवा, योजना निवडा आणि आवश्यक कागदपत्र PDF किंवा फोटो अपलोड करा. प्रत्येक नोंद तुमच्या Employee Login शी जोडली जाईल.</p>
+<form id="workForm">
+<label>Customer Name</label><input id="customerName" maxlength="120" required placeholder="Customer full name">
+<label>Customer Mobile Number</label><input id="customerMobile" type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" required placeholder="10-digit mobile number">
+<label>Yojana Name</label><input id="yojanaName" list="yojanaOptions" maxlength="160" required placeholder="Select or enter yojana name"><datalist id="yojanaOptions"></datalist>
+<label>Upload Form / Documents (PDF, JPG, PNG, WEBP; max 10 MB)</label><input id="workDocument" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp">
+<label>Remarks (Optional)</label><textarea id="workRemarks" maxlength="1000" placeholder="Customer request or work details"></textarea>
+<button class="btn full" type="submit">SAVE CUSTOMER WORK</button></form></div>
+<div class="panel"><div class="top"><h2 class="h">My Customer Work</h2><button class="btn secondary" id="refreshWork" type="button">Refresh</button></div><div class="tablewrap" id="workRows"><p class="muted">Loading customer work…</p></div></div>
+\n<div class="panel"><h2 class="h">My Monthly Attendance</h2><div class="top"><label style="flex:1">Select Month<input type="month" id="monthPicker"></label><button class="btn secondary" id="loadMonth">View Report</button></div><div id="monthSummary" class="grid"></div><div class="tablewrap" id="monthRows"></div></div>
 </section></div>
 <script>
 const SUPABASE_URL="https://xlaibfyhiwyyjuonuhyb.supabase.co";
@@ -28,7 +39,7 @@ async function loadDashboard(){
  employee=data;$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");
  $("employeeInfo").textContent=data.full_name+" · "+(data.department||"");
  $("todayDate").textContent=localDate();$("monthPicker").value=localDate().slice(0,7);
- await loadToday();await loadMonth();
+ await loadToday();await loadMonth();await loadYojanaOptions();await loadEmployeeWork();
  if(new URLSearchParams(location.search).get("action")==="change-password"){$("changePasswordForm").classList.remove("hidden");$("togglePasswordPanel").textContent="Cancel";$("changePasswordForm").scrollIntoView({behavior:"smooth",block:"center"})}
 }
 $("showSignup").onclick=()=>{$("signupForm").classList.remove("hidden");$("showSignup").classList.add("hidden")};$("hideSignup").onclick=()=>{$("signupForm").classList.add("hidden");$("showSignup").classList.remove("hidden")};$("signupForm").onsubmit=async e=>{e.preventDefault();const full_name=$("signupName").value.trim();const phone=$("signupPhone").value.replace(/\D/g,"").slice(-10);if(full_name.length<2||!/^[0-9]{10}$/.test(phone)){note("Enter your name and a valid 10-digit mobile number.");return}const {error}=await db.from("employee_signup_requests").insert({full_name,phone,status:"Pending"});if(error){note(error.code==="23505"?"A request for this number is already pending.":"Could not submit request. Please try again.");return}note("Sign-up request submitted. Admin approval is required before login.");$("signupForm").reset();$("signupForm").classList.add("hidden");$("showSignup").classList.remove("hidden")};
@@ -41,7 +52,44 @@ $("loginForm").onsubmit=async e=>{e.preventDefault();note("Signing in…");const
 $("togglePasswordPanel").onclick=()=>{$("changePasswordForm").classList.toggle("hidden");$("togglePasswordPanel").textContent=$("changePasswordForm").classList.contains("hidden")?"Set New Password":"Cancel"};
 $("changePasswordForm").onsubmit=async e=>{e.preventDefault();const p=$("newEmployeePassword").value,confirm=$("confirmEmployeePassword").value;if(p.length<8){note("Password must be at least 8 characters.");return}if(p!==confirm){note("Passwords do not match.");return}const {data:{user},error:authError}=await db.auth.getUser();if(authError||!user){note("Please log in again before changing your password.");return}const {error}=await db.auth.updateUser({password:p});if(error){note("Could not update password: "+error.message);return}note("Your password has been updated successfully. Use the new password next time you log in.");$("changePasswordForm").reset();$("changePasswordForm").classList.add("hidden");$("togglePasswordPanel").textContent="Set New Password"};
 $("logout").onclick=async()=>{await db.auth.signOut();location.reload()};
-async function loadToday(){
+
+function esc(v){return String(v??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+async function loadYojanaOptions(){
+ const {data,error}=await db.from("schemes").select("title").eq("status","Published").order("title");
+ if(error){console.warn("Yojana list:",error.message);return}
+ $("yojanaOptions").innerHTML=(data||[]).map(x=>'<option value="'+esc(x.title)+'"></option>').join("");
+}
+async function loadEmployeeWork(){
+ if(!employee)return;
+ $("workRows").innerHTML='<p class="muted">Loading…</p>';
+ const {data,error}=await db.from("employee_work").select("id,customer_name,customer_mobile,yojana_name,document_path,work_status,remarks,created_at").eq("employee_id",employee.id).order("created_at",{ascending:false});
+ if(error){$("workRows").innerHTML='<p class="muted">Could not load records: '+esc(error.message)+'</p>';return}
+ if(!data?.length){$("workRows").innerHTML='<p class="muted">No customer work added yet.</p>';return}
+ $("workRows").innerHTML='<table><thead><tr><th>Customer</th><th>Mobile</th><th>Yojana</th><th>Document</th><th>Status</th><th>Date</th></tr></thead><tbody>'+data.map(x=>'<tr><td>'+esc(x.customer_name)+'</td><td>'+esc(x.customer_mobile)+'</td><td>'+esc(x.yojana_name)+'</td><td>'+(x.document_path?'<button class="btn secondary" type="button" data-doc="'+esc(x.document_path)+'">View</button>':'—')+'</td><td>'+esc(x.work_status)+'</td><td>'+new Date(x.created_at).toLocaleDateString('en-IN')+'</td></tr>').join("")+'</tbody></table>';
+ $("workRows").querySelectorAll("[data-doc]").forEach(b=>b.onclick=async()=>{const {data,error}=await db.storage.from("employee-work-documents").createSignedUrl(b.dataset.doc,300);if(error){note("Document could not be opened: "+error.message);return}window.open(data.signedUrl,"_blank","noopener");});
+}
+$("workForm").onsubmit=async e=>{
+ e.preventDefault();if(!employee){note("Please log in again.");return}
+ const customer_name=$("customerName").value.trim(),customer_mobile=$("customerMobile").value.replace(/\D/g,""),yojana_name=$("yojanaName").value.trim(),remarks=$("workRemarks").value.trim(),file=$("workDocument").files[0];
+ if(customer_name.length<2||!/^[0-9]{10}$/.test(customer_mobile)||yojana_name.length<2){note("Enter valid customer name, 10-digit mobile number and yojana name.");return}
+ if(file&&(file.size>10*1024*1024||!["application/pdf","image/jpeg","image/png","image/webp"].includes(file.type))){note("Upload only PDF/JPG/PNG/WEBP files up to 10 MB.");return}
+ note("Saving customer work…");
+ const {data:row,error:insertError}=await db.from("employee_work").insert({employee_id:employee.id,customer_name,customer_mobile,yojana_name,remarks:remarks||null}).select("id").single();
+ if(insertError){note("Could not save customer work: "+insertError.message);return}
+ let document_path=null;
+ if(file){
+  const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_").slice(-100);
+  document_path=employee.id+"/"+row.id+"/"+Date.now()+"_"+safeName;
+  const {error:uploadError}=await db.storage.from("employee-work-documents").upload(document_path,file,{contentType:file.type,upsert:false});
+  if(uploadError){note("Customer record saved, but document upload failed: "+uploadError.message);$("workForm").reset();await loadEmployeeWork();return}
+  const {error:updateError}=await db.from("employee_work").update({document_path}).eq("id",row.id);
+  if(updateError){note("Record saved and file uploaded, but document link could not be saved. Contact Admin.");await loadEmployeeWork();return}
+ }
+ note("Customer work saved successfully.");
+ $("workForm").reset();await loadEmployeeWork();
+};
+$("refreshWork").onclick=loadEmployeeWork;
+\nasync function loadToday(){
  const date=localDate();const {data,error}=await db.from("attendance").select("*").eq("employee_id",employee.id).eq("attendance_date",date).maybeSingle();
  if(error){note(error.message);return}todayRecord=data;
  $("todayStatus").textContent=data?.status||"Not Marked";
