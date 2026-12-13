@@ -39,7 +39,7 @@ async function loadDashboard(){
  employee=data;$("loginBox").classList.add("hidden");$("app").classList.remove("hidden");
  $("employeeInfo").textContent=data.full_name+" · "+(data.department||"");
  $("todayDate").textContent=localDate();$("monthPicker").value=localDate().slice(0,7);
- await loadToday();await loadMonth();await loadYojanaOptions();await loadEmployeeWork();
+ await loadToday();await loadMonth();await loadYojanaOptions();await loadEmployeeWork();await loadYojanaTemplates();
  if(new URLSearchParams(location.search).get("action")==="change-password"){$("changePasswordForm").classList.remove("hidden");$("togglePasswordPanel").textContent="Cancel";$("changePasswordForm").scrollIntoView({behavior:"smooth",block:"center"})}
 }
 $("showSignup").onclick=()=>{$("signupForm").classList.remove("hidden");$("showSignup").classList.add("hidden")};$("hideSignup").onclick=()=>{$("signupForm").classList.add("hidden");$("showSignup").classList.remove("hidden")};$("signupForm").onsubmit=async e=>{e.preventDefault();const full_name=$("signupName").value.trim();const phone=$("signupPhone").value.replace(/\D/g,"").slice(-10);if(full_name.length<2||!/^[0-9]{10}$/.test(phone)){note("Enter your name and a valid 10-digit mobile number.");return}const {error}=await db.from("employee_signup_requests").insert({full_name,phone,status:"Pending"});if(error){note(error.code==="23505"?"A request for this number is already pending.":"Could not submit request. Please try again.");return}note("Sign-up request submitted. Admin approval is required before login.");$("signupForm").reset();$("signupForm").classList.add("hidden");$("showSignup").classList.remove("hidden")};
@@ -59,6 +59,14 @@ async function loadYojanaOptions(){
  if(error){$("yojanaName").innerHTML='<option value="">Yojana list unavailable — contact Admin</option>';console.warn("Yojana list:",error.message);return}
  if(!data?.length){$("yojanaName").innerHTML='<option value="">No published yojanas available</option>';return}
  $("yojanaName").innerHTML='<option value="">Select Yojana</option>'+(data||[]).map(x=>'<option value="'+esc(x.title)+'">'+esc(x.title)+'</option>').join("");
+}
+async function loadYojanaTemplates(){
+ const {data,error}=await db.from("schemes").select("title,form_template_path").eq("status","Published").not("form_template_path","is",null).order("title");
+ if(error){console.warn(error.message);return}
+ let box=document.getElementById("availableYojanaForms");
+ if(!box){box=document.createElement("div");box.id="availableYojanaForms";box.className="panel";document.getElementById("workManagement").parentNode.insertBefore(box,document.getElementById("workManagement").nextSibling);}
+ box.innerHTML="<h2 class=\"h\">Available Yojana Forms</h2>"+((data||[]).map(x=>"<div class=\"actions\"><span>"+esc(x.title)+"</span><button class=\"btn secondary\" type=\"button\" data-template-path=\""+esc(x.form_template_path)+"\">Download / View Form</button></div>").join("")||"<p class=\"muted\">No form templates uploaded by Admin yet.</p>");
+ box.querySelectorAll("[data-template-path]").forEach(b=>b.onclick=async()=>{const q=await db.storage.from("employee-work-documents").createSignedUrl(b.dataset.templatePath,300);if(q.error){note(q.error.message);return}window.open(q.data.signedUrl,"_blank","noopener")});
 }
 async function loadEmployeeWork(){
  if(!employee)return;
