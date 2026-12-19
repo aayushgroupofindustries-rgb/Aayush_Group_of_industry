@@ -32,18 +32,17 @@ async function members(){
  const r=await db.from('mlm_members').select('id,member_code,full_name,phone,status,sponsor_id,sponsor_code,placement_parent_id,placement_leg,created_at').order('created_at',{ascending:false});
  if(r.error)throw r.error;
  cache.members=r.data||[];const rows=cache.members;
- $('view').innerHTML='<div class="card"><div class="top"><div><h2 class="gold">Member ID Activation</h2><p class="muted">Assign Parent ID and Left / Right before activating a member.</p></div><button id="refresh" class="btn alt">Refresh</button></div><div class="row"><div class="field"><label>Search member</label><input id="search" placeholder="Name, ID or phone"></div><div class="field"><label>Status filter</label><select id="filter"><option>All</option><option>pending</option><option>active</option><option>blocked</option></select></div></div><div id="memberRows" class="tablewrap"></div></div>';
+ $('view').innerHTML='<div class="card"><div class="top"><div><h2 class="gold">Member ID Activation</h2><p class="muted">Admin selects the parent and team side before activation.</p></div><button id="refresh" class="btn alt">Refresh</button></div><div class="field"><label>Search member</label><input id="search" placeholder="Name, ID or phone"></div><div class="field"><label>Status filter</label><select id="filter"><option>All</option><option>pending</option><option>active</option><option>blocked</option></select></div><div id="memberRows"></div></div>';
  function draw(){
   const term=$('search').value.toLowerCase(),f=$('filter').value;
   const list=rows.filter(x=>(f==='All'||x.status===f)&&[x.full_name,x.member_code,x.phone].some(v=>String(v||'').toLowerCase().includes(term)));
-  $('memberRows').innerHTML='<table><thead><tr><th>Member</th><th>Contact</th><th>Sponsor</th><th>Admin Placement</th><th>Status</th><th>Action</th></tr></thead><tbody>'+list.map(x=>{
+  $('memberRows').innerHTML=list.map(x=>{
    const parents=rows.filter(p=>p.status==='active'&&p.id!==x.id);
-   const occupied=(leg)=>rows.some(p=>p.placement_parent_id===pParentValue(x.id)&&p.placement_leg===leg&&p.id!==x.id);
-   const placement=x.status==='pending'?'<div class="field"><label>Parent ID</label><select data-parent-for="'+x.id+'"><option value="">Select Parent</option>'+parents.map(p=>'<option value="'+p.id+'">'+esc(p.member_code+' · '+p.full_name)+'</option>').join('')+'</select><label>Team Side</label><select data-leg-for="'+x.id+'"><option value="">Select Side</option><option value="left">Left</option><option value="right">Right</option></select></div>':'<span class="small">Parent: '+esc(x.placement_parent_id||'Root / —')+'<br>Side: '+esc(x.placement_leg||'—')+'</span>';
-   return '<tr><td><b>'+esc(x.full_name)+'</b><br><span class="gold">'+esc(x.member_code)+'</span><br><span class="small">'+new Date(x.created_at).toLocaleString('en-IN')+'</span></td><td>'+esc(x.phone)+'</td><td><span class="small">'+esc(x.sponsor_code||'AYUSH001')+'</span></td><td>'+placement+'</td><td><span class="pill '+esc(x.status)+'">'+esc(x.status.toUpperCase())+'</span></td><td><div class="actions">'+(x.status!=='active'?'<button class="btn green" data-status="active" data-id="'+x.id+'">Place & Activate</button>':'')+(x.status!=='blocked'?'<button class="btn red" data-status="blocked" data-id="'+x.id+'">Block</button>':'')+(x.status!=='pending'?'<button class="btn alt" data-status="pending" data-id="'+x.id+'">Set Pending</button>':'')+'</div></td></tr>';
-  }).join('')+'</tbody></table>';
+   const placement=x.status==='pending'?'<div class="field" style="margin-top:14px"><label>1. Placement Parent ID</label><select style="width:100%" data-parent-for="'+x.id+'"><option value="">-- Select Parent ID --</option>'+parents.map(p=>'<option value="'+p.id+'">'+esc(p.member_code+' · '+p.full_name)+'</option>').join('')+'</select><label>2. Team Side</label><select style="width:100%" data-leg-for="'+x.id+'"><option value="">-- Select LEFT or RIGHT --</option><option value="left">LEFT TEAM</option><option value="right">RIGHT TEAM</option></select><p class="small">दोन्ही पर्याय निवडल्यानंतरच ID Activate होईल.</p></div>':'<p class="small">Placement Parent: '+esc(rows.find(p=>p.id===x.placement_parent_id)?.member_code||'Root / —')+' · Side: '+esc(x.placement_leg||'—')+'</p>';
+   return '<div class="card" style="margin:14px 0;padding:16px"><div class="top"><div><b>'+esc(x.full_name)+'</b><br><span class="gold">'+esc(x.member_code)+'</span></div><span class="pill '+esc(x.status)+'">'+esc(x.status.toUpperCase())+'</span></div><p class="small">Mobile: '+esc(x.phone)+'<br>Sponsor ID: '+esc(x.sponsor_code||'AYUSH001')+'</p>'+placement+'<div class="actions" style="margin-top:14px">'+(x.status!=='active'?'<button class="btn green" data-status="active" data-id="'+x.id+'">Place & Activate</button>':'')+(x.status!=='blocked'?'<button class="btn red" data-status="blocked" data-id="'+x.id+'">Block</button>':'')+(x.status!=='pending'?'<button class="btn alt" data-status="pending" data-id="'+x.id+'">Set Pending</button>':'')+'</div></div>';
+  }).join('')||'<p class="muted">No members found.</p>';
  }
- $('search').oninput=draw;$('filter').onchange=draw;$('refresh').onclick=()=>{stats().then(render)};
+ $('search').oninput=draw;$('filter').onchange=draw;$('refresh').onclick=async()=>{await stats();await members()};
  $('memberRows').onclick=async e=>{
   const b=e.target.closest('[data-status]');if(!b)return;
   const x=rows.find(m=>m.id===b.dataset.id);if(!x)return;
@@ -51,13 +50,15 @@ async function members(){
   if(b.dataset.status==='active'){
    const parent=$('memberRows').querySelector('[data-parent-for="'+x.id+'"]')?.value;
    const leg=$('memberRows').querySelector('[data-leg-for="'+x.id+'"]')?.value;
-   if(!parent||!['left','right'].includes(leg)){say('Placement साठी Parent ID आणि Left / Right निवडा.');return}
-   if(rows.some(p=>p.placement_parent_id===parent&&p.placement_leg===leg&&p.id!==x.id)){say('ही Parent ID ची '+leg.toUpperCase()+' जागा आधीच भरलेली आहे. दुसरी जागा निवडा.');return}
+   if(!parent){say('कृपया Placement Parent ID निवडा.');return}
+   if(!['left','right'].includes(leg)){say('कृपया LEFT TEAM किंवा RIGHT TEAM निवडा.');return}
+   if(rows.some(p=>p.placement_parent_id===parent&&p.placement_leg===leg&&p.id!==x.id)){say('ही Parent ID ची '+leg.toUpperCase()+' जागा आधीच भरलेली आहे. दुसरी Parent ID किंवा Side निवडा.');return}
    update.placement_parent_id=parent;update.placement_leg=leg;
   }
   if(!confirm((b.dataset.status==='active'?'Place and activate ':'Change status to ')+x.member_code+'?'))return;
-  const q=await db.from('mlm_members').update(update).eq('id',x.id);
-  if(q.error){say(q.error.message);return}
+  b.disabled=true;b.textContent='Saving...';
+  const q=await db.from('mlm_members').update(update).eq('id',x.id).select('id,status,placement_parent_id,placement_leg').single();
+  if(q.error){say('Database update failed: '+q.error.message);b.disabled=false;b.textContent='Place & Activate';return}
   try{await audit(b.dataset.status==='active'?'Member placed and activated':'Member status changed','member',x.id,{member_code:x.member_code,member_name:x.full_name,new_status:b.dataset.status,placement_parent_id:update.placement_parent_id||x.placement_parent_id,placement_leg:update.placement_leg||x.placement_leg})}catch(err){say('Activity log warning: '+err.message)}
   say('Member '+x.member_code+' updated to '+b.dataset.status+'.');await stats();await members();
  };
